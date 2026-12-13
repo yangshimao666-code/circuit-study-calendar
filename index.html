@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#235c49">
+  <title>电路成长日历 · 今天也点亮一点</title>
+  <link rel="stylesheet" href="style.css?v=20261213">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./"><span class="brand-icon">ϟ</span>电路成长日历<span class="small brand-tag">模电 × STM32G474</span></a><button id="settings-button" class="quiet">学习设置 ↗</button></header>
+  <main>
+    <section class="hero">
+      <div><div class="eyebrow">YOUR EVERYDAY LAB · 十二周学习之旅</div><h1>今天，也点亮一点。</h1><p>从看懂一条充电曲线，到做出自己的电源。<br>把每一次小进步，留在日历里。</p><div class="hero-tags"><span id="stage-tag"></span><span>每周约 8 小时 45 分钟</span></div></div>
+      <div class="circuit-card" aria-label="学习能量"><svg viewBox="0 0 300 100" aria-hidden="true"><path d="M20 50H75l8-12 12 24 12-24 12 24 8-12h50m0-25v50m12-50v50m0-25h70" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="50" r="5"/><circle cx="259" cy="50" r="5"/><path d="M20 50v40h239V50" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/></svg><div class="energy-line"><span>学习电容</span><strong id="energy-label"></strong></div><div class="energy-track"><span id="energy-fill"></span></div><p id="energy-caption"></p></div>
+    </section>
+    <section class="stats" aria-label="学习统计"><div><span>已点亮的日子</span><strong id="day-count">0<small>天</small></strong></div><div><span>连续学习</span><strong id="streak">0<small>天</small></strong></div><div><span>积累经验</span><strong id="xp">0<small>XP</small></strong></div><div><span>本周任务</span><strong id="week-progress">0<small>/ 14</small></strong></div></section>
+    <div id="storage-warning" class="notice" hidden>浏览器暂时无法保存记录。当前操作会保留在本页，请及时在设置中导出备份。</div>
+    <section class="workspace">
+      <section class="calendar-panel panel"><div class="panel-title"><div><div class="eyebrow">把进步留在这里</div><h2 id="month-title"></h2></div><div class="calendar-nav"><button id="previous-month" aria-label="上个月">‹</button><button id="today-button">今天</button><button id="next-month" aria-label="下个月">›</button></div></div><div class="weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div id="calendar" class="calendar" aria-label="学习日历"></div><div class="legend"><span><i class="dot green"></i>已打卡</span><span><i class="dot amber"></i>进行中</span><span><i class="dot outline"></i>今天</span></div><div class="week-focus"><span class="mini-label">本周验收目标</span><h3 id="week-title"></h3><p id="week-goal"></p><div id="week-resources" class="resources"></div></div></section>
+      <section class="task-panel panel"><div class="panel-title"><div><div class="eyebrow" id="selected-day-label"></div><h2 id="task-heading"></h2></div><span id="daily-duration" class="duration"></span></div><p id="daily-intro" class="muted"></p><div id="task-list"></div><button id="checkin" class="primary"></button><p id="checkin-hint" class="hint"></p><div id="notes-area"><label for="daily-note">留一句实验笔记 <span class="small">自动保存</span></label><textarea id="daily-note" maxlength="3000" placeholder="今天发现了什么？哪里还没弄懂？"></textarea></div></section>
+    </section>
+    <section class="journey panel"><div class="panel-title"><div><div class="eyebrow">每一步，都有回响</div><h2>我的实验室徽章</h2></div><span class="small">随真实进度解锁</span></div><div id="badges" class="badges"></div></section>
+    <section class="roadmap panel"><div class="panel-title"><div><div class="eyebrow">按自己的节奏向前</div><h2>十二周路线</h2></div><span class="small">点击查看该周任务</span></div><div id="roadmap" class="week-cards"></div></section>
+    <footer>日期按北京时间显示 · 打卡保存在当前浏览器，可在设置中备份 · 理论 → 练习 → 实验 → 复盘</footer>
+  </main>
+  <dialog id="settings"><form method="dialog"><div class="panel-title"><h2>让计划适合你</h2><button class="quiet" aria-label="关闭设置">✕</button></div><label for="start-date">第一周开始日期</label><input id="start-date" type="date" min="2020-01-01" max="2100-12-31"><p class="hint">默认从 2026 年 12 月 13 日开始。更改后任务整体平移，已完成任务和笔记保留；对应日期与连续天数会重新计算。</p><button id="save-start" class="primary" type="button">保存开始日期</button><hr><h3>学习记录备份</h3><p class="hint">记录保存在当前浏览器。换设备或清理浏览器前，导出一份备份。导入会替换当前记录。</p><div class="backup-actions"><button id="export" type="button" class="secondary">导出记录 ↓</button><button id="import-button" type="button" class="secondary">导入记录 ↑</button><input id="import-file" type="file" accept="application/json,.json" hidden></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div><div id="celebration" aria-hidden="true"></div>
+  <script src="plan.js?v=20261213"></script><script src="app.js?v=20261213"></script>
+</body>
+</html>
